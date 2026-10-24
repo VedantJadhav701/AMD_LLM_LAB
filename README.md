@@ -271,6 +271,7 @@ We maintain a complete, transparent open-source governance suite:
 
 | Document | Purpose |
 | :--- | :--- |
+| [🏛️ **ARCHITECTURE.md**](ARCHITECTURE.md) | Technical architecture, user journey flow, and closed-form physics engine math |
 | [🤝 **CONTRIBUTING.md**](CONTRIBUTING.md) | Dev setup, testing workflows, PR guidelines, and adding new models |
 | [🗺️ **ROADMAP.md**](ROADMAP.md) | Upcoming features, ROCm 6.x native probing, and multi-GPU tensor parallel plans |
 | [📜 **CODE_OF_CONDUCT.md**](CODE_OF_CONDUCT.md) | Community standards and pledge (Contributor Covenant 2.1) |
