@@ -1,0 +1,24 @@
+{
+  "name": "mi300x-vllm-core",
+  "_note": "Core MI300X matrix: BF16 vs FP8 weights, BF16 vs FP8 KV cache, 512-32k context, batch 1-64. Qwen2.5 keeps continuity with the v1 Transformers dataset; Qwen3-30B-A3B adds MoE. Points whose tokens in flight exceed vLLM's KV cache are recorded as skipped, not timed.",
+  "engine": "vllm",
+  "env": {"VLLM_ROCM_USE_AITER": "1"},
+  "output_tokens": 128,
+  "repeats": 3,
+  "warmups": 1,
+  "contexts": [512, 2048, 8192, 32768],
+  "batch_sizes": [1, 8, 32, 64],
+  "weights": ["bf16", "fp8"],
+  "kv_cache_dtype": ["auto", "fp8"],
+  "engine_args": {"gpu_memory_utilization": 0.9},
+  "models": [
+    {"id": "Qwen/Qwen2.5-0.5B-Instruct", "max_context": 32768},
+    {"id": "Qwen/Qwen2.5-1.5B-Instruct", "max_context": 32768},
+    {"id": "Qwen/Qwen2.5-3B-Instruct", "max_context": 32768},
+    {"id": "Qwen/Qwen2.5-7B-Instruct", "max_context": 32768},
+    {"id": "Qwen/Qwen2.5-14B-Instruct", "max_context": 32768},
+    {"id": "Qwen/Qwen2.5-32B-Instruct", "max_context": 32768},
+    {"id": "Qwen/Qwen2.5-72B-Instruct", "max_context": 32768},
+    {"id": "Qwen/Qwen3-30B-A3B", "max_context": 32768}
+  ]
+}

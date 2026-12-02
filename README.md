@@ -139,6 +139,7 @@ AMD_LLM_LAB/
 │   │   └── hub.sqlite        # SQLite community benchmark database
 │   ├── tests/                # Pytest test suite (run in CI)
 │   └── rocm_bench.py         # Standalone ROCm GPU benchmarking CLI tool
+├── bench/                    # vLLM / llama.cpp benchmark harness for ROCm GPUs (see bench/README.md)
 ├── dashboard/                # Next.js 16 App Router Interface
 │   ├── app/
 │   │   ├── page.tsx          # Public Landing Page with video background & setup guide

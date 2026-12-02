@@ -197,6 +197,7 @@ Every pull request runs [CI](.github/workflows/ci.yml) across all three parts of
 | Desktop app (Vitest) | `amd-llm-lab-desktop/desktop` | `npm ci && npm run typecheck && npm test` |
 | Backend API (pytest, Python 3.11+) | `backend` | `pip install -r requirements.txt && python -m pytest -q` |
 | Web dashboard (Next.js) | `dashboard` | `npm ci && npm run lint && npx tsc --noEmit` |
+| Benchmark harness (no GPU) | repo root | `python -m pytest bench/tests -q` |
 
 - Write tests in the area's `tests/` folder for any new core logic, hardware detection parsers, or memory math.
 - Mock external network calls and model servers (see `amd-llm-lab-desktop/desktop/tests/runtime.test.ts` for reference mock patterns).

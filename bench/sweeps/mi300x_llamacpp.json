@@ -1,0 +1,16 @@
+{
+  "name": "mi300x-llamacpp-gguf",
+  "_note": "llama.cpp HIP build. Download the GGUF files to the scratch disk first and set each path. 'weights' is the GGUF quant type. Needs a llama-bench build with -d (n-depth).",
+  "engine": "llama.cpp",
+  "binary": "/scratch/llama.cpp/build/bin/llama-bench",
+  "output_tokens": 128,
+  "repeats": 3,
+  "contexts": [512, 2048, 8192, 32768],
+  "batch_sizes": [1],
+  "kv_cache_dtype": ["auto", "q8_0"],
+  "models": [
+    {"id": "Qwen/Qwen2.5-7B-Instruct-GGUF", "weights": "Q4_K_M", "path": "/scratch/models/qwen2.5-7b-instruct-q4_k_m.gguf"},
+    {"id": "Qwen/Qwen2.5-7B-Instruct-GGUF", "weights": "Q8_0", "path": "/scratch/models/qwen2.5-7b-instruct-q8_0.gguf"},
+    {"id": "Qwen/Qwen2.5-32B-Instruct-GGUF", "weights": "Q4_K_M", "path": "/scratch/models/qwen2.5-32b-instruct-q4_k_m.gguf"}
+  ]
+}

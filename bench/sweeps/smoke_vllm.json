@@ -1,0 +1,14 @@
+{
+  "name": "smoke-vllm",
+  "_note": "Two-minute check that vLLM, ROCm and the harness work before a long sweep.",
+  "engine": "vllm",
+  "env": {"VLLM_ROCM_USE_AITER": "1"},
+  "output_tokens": 64,
+  "repeats": 2,
+  "warmups": 1,
+  "contexts": [512, 2048],
+  "batch_sizes": [1, 8],
+  "weights": ["bf16"],
+  "kv_cache_dtype": ["auto"],
+  "models": [{"id": "Qwen/Qwen2.5-0.5B-Instruct", "max_context": 32768}]
+}
