@@ -28,3 +28,13 @@ amd_website/
 AGY_SESSION.MD
 PROJECT_STATUS.md
 codex_session.md
+
+# Launch/marketing media (host on Releases or YouTube, not in git)
+*.mp4
+*.mp3
+*.mov
+*.wav
+
+# Local scratch
+research/archives/workspace_cache/
+*.tsbuildinfo

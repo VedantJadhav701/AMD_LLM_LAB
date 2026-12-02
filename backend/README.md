@@ -4,11 +4,11 @@ AMD LLM Lab v1.5.0 is a local FastAPI service and responsive dashboard for infer
 
 ## Start the API
 
-From this directory, install the dependencies into the `thermo_agent` Conda environment (or an equivalent Python environment), then start the service:
+From this directory, install the dependencies into a Python 3.11+ environment (venv or Conda), then start the service:
 
-```powershell
-conda run -n thermo_agent pip install -r requirements.txt
-conda run -n thermo_agent uvicorn api.main:app --reload
+```bash
+pip install -r requirements.txt
+uvicorn api.main:app --reload
 ```
 
 Open `http://127.0.0.1:8000/docs` for the interactive API reference.
@@ -31,8 +31,9 @@ Request bodies reject unknown fields and unsupported precision/backend combinati
 
 ## Tests
 
-```powershell
-conda run -n thermo_agent pytest
+```bash
+pip install -r requirements.txt
+python -m pytest -q
 ```
 
 ## Interpretation

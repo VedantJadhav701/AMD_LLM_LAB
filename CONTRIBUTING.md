@@ -129,15 +129,17 @@ AMD_LLM_LAB/
 │       ├── src/
 │       │   ├── core/           # Pure TypeScript inference engine (no Electron/Node dependencies)
 │       │   │   ├── catalog.ts  # Curated models (DeepSeek, Llama, Qwen, Gemma, etc.)
-│       │   │   ├── decide.ts   # VRAM fit calculator & recommendation engine
-│       │   │   ├── memory.ts   # Analytic KV cache & weights formula
-│       │   │   ├── quants.ts   # Quantization definitions (FP16 down to IQ1_S)
-│       │   │   └── speed.ts    # Roofline bandwidth & token speed prediction
+│       │   │   ├── decide.ts   # Memory fit, speed ranges & recommendation engine
+│       │   │   ├── quant.ts    # Quantization formats, weights & KV-cache math
+│       │   │   ├── quantplan.ts # Quantization ladder (FP16 down to IQ1_S)
+│       │   │   ├── hwdb.ts     # GPU bandwidth table & efficiency curves
+│       │   │   ├── hfspec.ts   # Derive a model spec from a Hugging Face config.json
+│       │   │   └── calib.ts    # Calibration from your own benchmark runs
 │       │   ├── main/           # Electron main process (secure Node backend)
-│       │   │   ├── detect.ts   # Native hardware inspection (GPU, VRAM, CPU, RAM)
-│       │   │   ├── hf.ts       # Hugging Face downloader with integrity check
+│       │   │   ├── detect/     # Native hardware inspection (GPU, VRAM, CPU, RAM)
+│       │   │   ├── hf.ts       # Hugging Face lookup & GGUF downloader
 │       │   │   ├── ipc.ts      # Strictly typed IPC handlers
-│       │   │   └── runtime/    # Adapters for Ollama, LM Studio, llama.cpp
+│       │   │   └── runtime/    # Adapters for Ollama and OpenAI-compatible servers
 │       │   ├── preload/        # Secure Electron contextBridge isolation
 │       │   ├── renderer/       # React 19 + TypeScript desktop UI
 │       │   │   ├── pages/      # CanRun, FitStudio, Lab, Machine, History, Settings
@@ -188,9 +190,16 @@ AMD_LLM_LAB/
 
 ## 🧪 Testing Guidelines
 
-We use [Vitest](https://vitest.dev/) for fast, isolated unit and integration testing.
-- Write tests in `tests/` for any new core logic, hardware detection parsers, or memory math.
-- Mock external network calls and model servers (see `tests/runtime.test.ts` for reference mock patterns).
+Every pull request runs [CI](.github/workflows/ci.yml) across all three parts of the repo. Run the matching checks locally before opening a PR:
+
+| Area | Directory | Commands |
+| --- | --- | --- |
+| Desktop app (Vitest) | `amd-llm-lab-desktop/desktop` | `npm ci && npm run typecheck && npm test` |
+| Backend API (pytest, Python 3.11+) | `backend` | `pip install -r requirements.txt && python -m pytest -q` |
+| Web dashboard (Next.js) | `dashboard` | `npm ci && npm run lint && npx tsc --noEmit` |
+
+- Write tests in the area's `tests/` folder for any new core logic, hardware detection parsers, or memory math.
+- Mock external network calls and model servers (see `amd-llm-lab-desktop/desktop/tests/runtime.test.ts` for reference mock patterns).
 
 ---
 

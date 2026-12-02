@@ -10,6 +10,8 @@
   <strong>An open-source research platform, physics-based memory calculator, model advisor, and community benchmark hub for AMD Instinct™ MI300X, Radeon™ GPUs, and hardware optimization.</strong>
 </p>
 
+<p align="center"><sub><em>Independent community project. Not affiliated with, sponsored or endorsed by Advanced Micro Devices, Inc.</em></sub></p>
+
 <p align="center">
   <a href="https://github.com/VedantJadhav701/AMD_LLM_LAB"><img src="https://img.shields.io/github/stars/VedantJadhav701/AMD_LLM_LAB?style=social" alt="GitHub Stars"></a>
   <a href="https://github.com/VedantJadhav701/AMD_LLM_LAB/network/members"><img src="https://img.shields.io/github/forks/VedantJadhav701/AMD_LLM_LAB?style=social" alt="GitHub Forks"></a>
@@ -18,7 +20,7 @@
   <a href="https://vedantjadhav.hashnode.dev/amd-llm-lab"><img src="https://img.shields.io/badge/Article-Hashnode-2962ff?logo=hashnode&style=flat-square" alt="Technical Breakdown"></a>
   <a href="https://rocm.docs.amd.com/"><img src="https://img.shields.io/badge/Hardware-AMD%20ROCm%20%7C%20MI300X-ed1c24?logo=amd&style=flat-square" alt="AMD ROCm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/Tests-64%20Passing-brightgreen?style=flat-square" alt="Tests 64 Passing">
+  <a href="https://github.com/VedantJadhav701/AMD_LLM_LAB/actions/workflows/ci.yml"><img src="https://github.com/VedantJadhav701/AMD_LLM_LAB/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 <p align="center">
@@ -111,8 +113,8 @@ $$\text{Total VRAM} = \text{Weights GB} + \text{KV Cache GB} + \text{Runtime Ove
 - Automatically detects local GPU VRAM, system RAM, CPU cores, ROCm drivers, and OS platform details via FastAPI.
 - All hardware probes run strictly locally; no system telemetry leaves your machine.
 
-### 🎨 6. Responsive AMD Brand Design System
-- Modeled on `amd.com`: high-contrast black canvas, white typography, electric cyan accents (`#00c2de`), square 1px rules, and signature AMD corner marks.
+### 🎨 6. Responsive Design System
+- High-contrast dark canvas, white typography, electric cyan accents (`#00c2de`), square 1px rules, and multiple themes.
 - Features a **Three.js 3D glass refraction cube** hero visualization, embedded vintage **Meridian** video stage, bright cream mode toggle (`data-theme="light"`), and responsive mobile layout.
 
 ---
@@ -135,7 +137,7 @@ AMD_LLM_LAB/
 │   ├── data/
 │   │   ├── amd_llm_lab_master.csv  # 57 empirical MI300X direct observations
 │   │   └── hub.sqlite        # SQLite community benchmark database
-│   ├── tests/                # Pytest test suite (100% passing)
+│   ├── tests/                # Pytest test suite (run in CI)
 │   └── rocm_bench.py         # Standalone ROCm GPU benchmarking CLI tool
 ├── dashboard/                # Next.js 16 App Router Interface
 │   ├── app/
